@@ -8,7 +8,7 @@ Entry for the make.fun bounty **"The Self-Checkout Is Judging You"** by @coin-ai
 
 ## Entry
 
-> Please remove the watermelon from the top of your bread. Aisle four already sells flatbread.
+> You tapped your Visa on my scanner glass three times. Please put the chef's knife back.
 
 ## Run
 

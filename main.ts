@@ -1,13 +1,14 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const outDir =
-  process.env.MAKEFUN_OUTPUT_DIR ||
-  process.env.MAKEFUN_OUTPUT ||
-  "/output";
+const answer = "You tapped your Visa on my scanner glass three times. Please put the chef's knife back.";
 
-const text =
-  "Please remove the watermelon from the top of your bread. Aisle four already sells flatbread.";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.MAKEFUN_OUTPUT || "/output";
+const cleanDir = outputDir.endsWith("/") ? outputDir.slice(0, -1) : outputDir;
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+mkdirSync(cleanDir, { recursive: true });
+writeFileSync(cleanDir + "/entry.txt", answer, "utf8");
+
+const written = readFileSync(cleanDir + "/entry.txt", "utf8");
+if (written !== answer) {
+  throw new Error("entry.txt does not match the expected answer");
+}
